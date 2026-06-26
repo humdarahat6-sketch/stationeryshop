@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inkwell &amp; Quire — Fine Paper &amp; Writing Instruments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2541;
+    --paper:#F2ECDD;
+    --paper-light:#FAF6EC;
+    --wax:#7A2E2E;
+    --wax-dark:#5E2222;
+    --graphite:#3A3A3A;
+    --gold:#B8964F;
+    --hairline:#D8D0BC;
+    --display: 'Fraunces', serif;
+    --body: 'Source Serif 4', serif;
+    --mono: 'Courier Prime', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--graphite);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+  }
+
+  /* texture overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--wax);
+  }
+
+  h1,h2,h3{font-family:var(--display);margin:0;font-weight:500;}
+
+  .container{max-width:1140px;margin:0 auto;padding:0 32px;}
+
+  /* ============ HEADER ============ */
+  header{
+    position:sticky;top:0;z-index:500;
+    background:rgba(242,236,221,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    max-width:1140px;margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:var(--display);font-size:22px;color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .brand svg{height:26px;width:26px;}
+  nav.links{display:flex;gap:36px;font-size:14.5px;}
+  nav.links a{
+    position:relative;color:var(--graphite);
+    padding-bottom:4px;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--wax);transition:width 0.25s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+
+  .cart-button{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--ink);
+    background:transparent;
+    padding:9px 16px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.04em;
+    cursor:pointer;
+    color:var(--ink);
+    transition:background 0.2s, color 0.2s;
+  }
+  .cart-button:hover{background:var(--ink);color:var(--paper-light);}
+  .cart-count{
+    font-weight:700;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    padding:90px 32px 70px;
+    max-width:1140px;margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero-text .eyebrow{margin-bottom:18px;display:block;}
+  .hero-text h1{
+    font-size:clamp(40px,5.2vw,64px);
+    line-height:1.04;
+    color:var(--ink);
+    margin-bottom:22px;
+  }
+  .hero-text h1 em{
+    font-style:italic;
+    color:var(--wax);
+  }
+  .hero-text p{
+    font-size:18px;
+    max-width:440px;
+    color:var(--graphite);
+    margin-bottom:30px;
+  }
+  .hero-ctas{display:flex;gap:18px;align-items:center;}
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper-light);
+    padding:14px 28px;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.05em;
+    border:none;
+    cursor:pointer;
+    transition:background 0.2s;
+  }
+  .btn-primary:hover{background:var(--wax);}
+  .btn-ghost{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.05em;
+    border-bottom:1px solid var(--graphite);
+    padding-bottom:4px;
+  }
+
+  /* writing animation stage */
+  .hero-stage{
+    position:relative;
+    aspect-ratio:1/1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .write-svg{width:100%;max-width:380px;overflow:visible;}
+  .write-path{
+    fill:none;
+    stroke:var(--ink);
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:write 3.2s ease forwards 0.4s;
+  }
+  .write-flourish{
+    fill:none;
+    stroke:var(--wax);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:300;
+    stroke-dashoffset:300;
+    animation:write 1.2s ease forwards 3.4s;
+  }
+  @keyframes write{to{stroke-dashoffset:0;}}
+  .nib{
+    position:absolute;
+    transform-origin:center;
+    animation:nibmove 3.2s ease forwards 0.4s, nibfade 0.4s ease forwards 3.6s;
+    opacity:1;
+  }
+  @keyframes nibfade{to{opacity:0;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .write-path,.write-flourish{animation:none;stroke-dashoffset:0;}
+    .nib{display:none;}
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  .section{padding:64px 32px;max-width:1140px;margin:0 auto;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--hairline);
+    padding-bottom:18px;margin-bottom:8px;
+  }
+  .section-head h2{font-size:30px;color:var(--ink);}
+  .section-head .eyebrow{font-size:12px;}
+
+  /* ============ LEDGER CATALOG ============ */
+  .ledger{width:100%;border-collapse:collapse;}
+  .ledger thead th{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--graphite);
+    opacity:0.6;
+    padding:14px 10px;
+    border-bottom:1px solid var(--hairline);
+  }
+  .ledger thead th:last-child, .ledger tbody td:last-child{text-align:right;}
+
+  .ledger-row{
+    border-bottom:1px solid var(--hairline);
+    cursor:pointer;
+    transition:background 0.2s;
+  }
+  .ledger-row:hover{background:rgba(184,150,79,0.08);}
+  .ledger-row td{padding:20px 10px;vertical-align:middle;}
+
+  .item-no{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--wax);
+    width:54px;
+  }
+  .item-swatch{
+    width:54px;
+    height:54px;
+    border:1px solid var(--hairline);
+    flex-shrink:0;
+  }
+  .item-name-cell{display:flex;align-items:center;gap:18px;}
+  .item-name{font-family:var(--display);font-size:19px;color:var(--ink);}
+  .item-desc{font-size:14px;color:var(--graphite);opacity:0.75;margin-top:3px;max-width:360px;}
+  .item-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--graphite);
+    opacity:0.6;
+    text-transform:uppercase;
+  }
+  .item-price{font-family:var(--mono);font-size:16px;color:var(--ink);white-space:nowrap;}
+
+  .add-btn{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:0.05em;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    padding:8px 14px;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all 0.18s;
+    margin-left:18px;
+  }
+  .add-btn:hover{background:var(--ink);color:var(--paper-light);}
+  .add-btn.stamped{
+    border-color:var(--wax);
+    color:var(--wax);
+  }
+
+  /* ============ CRAFT / ABOUT STRIP ============ */
+  .craft{
+    background:var(--ink);
+    color:var(--paper);
+    padding:80px 32px;
+  }
+  .craft-inner{
+    max-width:1140px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:48px;
+  }
+  .craft .eyebrow{color:var(--gold);}
+  .craft-col h3{font-size:22px;margin:14px 0 12px;color:var(--paper-light);}
+  .craft-col p{font-size:15px;color:rgba(242,236,221,0.78);margin:0;}
+  .craft-num{font-family:var(--mono);font-size:13px;color:var(--gold);}
+
+  /* ============ SEAL / FOOTER ============ */
+  footer{
+    border-top:1px solid var(--hairline);
+    padding:60px 32px 40px;
+  }
+  .footer-inner{
+    max-width:1140px;margin:0 auto;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    flex-wrap:wrap;gap:30px;
+  }
+  .footer-brand h3{font-size:24px;color:var(--ink);margin-bottom:8px;}
+  .footer-brand p{font-size:14px;color:var(--graphite);opacity:0.7;max-width:320px;}
+  .footer-cols{display:flex;gap:56px;}
+  .footer-col{font-size:14px;}
+  .footer-col .eyebrow{display:block;margin-bottom:12px;}
+  .footer-col a{display:block;margin-bottom:8px;opacity:0.8;}
+  .footer-col a:hover{opacity:1;color:var(--wax);}
+  .footer-bottom{
+    text-align:center;font-family:var(--mono);font-size:11px;
+    color:var(--graphite);opacity:0.5;margin-top:50px;letter-spacing:0.04em;
+  }
+
+  /* ============ CART DRAWER (envelope) ============ */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(28,37,65,0.45);
+    z-index:900;opacity:0;pointer-events:none;transition:opacity 0.3s;
+  }
+  .cart-overlay.open{opacity:1;pointer-events:auto;}
+
+  .envelope-drawer{
+    position:fixed;top:0;right:0;height:100%;
+    width:min(420px,92vw);
+    background:var(--paper-light);
+    z-index:901;
+    transform:translateX(100%);
+    transition:transform 0.4s cubic-bezier(.2,.9,.25,1);
+    box-shadow:-8px 0 30px rgba(0,0,0,0.18);
+    display:flex;flex-direction:column;
+  }
+  .envelope-drawer.open{transform:translateX(0);}
+
+  .drawer-flap{
+    background:var(--ink);
+    color:var(--paper);
+    padding:26px 28px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .drawer-flap h3{font-size:20px;color:var(--paper-light);}
+  .drawer-close{
+    background:none;border:none;color:var(--paper);
+    font-size:22px;cursor:pointer;line-height:1;
+    font-family:var(--body);
+  }
+  .drawer-items{flex:1;overflow-y:auto;padding:20px 28px;}
+  .drawer-empty{
+    text-align:center;padding:60px 20px;
+    color:var(--graphite);opacity:0.6;font-size:14px;
+  }
+  .drawer-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 0;border-bottom:1px solid var(--hairline);
+    gap:14px;
+  }
+  .drawer-item-name{font-family:var(--display);font-size:16px;color:var(--ink);}
+  .drawer-item-meta{font-family:var(--mono);font-size:12px;opacity:0.6;margin-top:4px;}
+  .qty-controls{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;}
+  .qty-btn{
+    width:22px;height:22px;border:1px solid var(--hairline);
+    background:none;cursor:pointer;font-family:var(--mono);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .drawer-item-price{font-family:var(--mono);font-size:14px;white-space:nowrap;}
+  .remove-link{
+    font-family:var(--mono);font-size:11px;color:var(--wax);
+    cursor:pointer;opacity:0.7;margin-top:6px;display:inline-block;
+  }
+  .remove-link:hover{opacity:1;text-decoration:underline;}
+
+  .drawer-footer{
+    padding:24px 28px 30px;
+    border-top:1px solid var(--hairline);
+  }
+  .drawer-total{
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:15px;
+    margin-bottom:18px;color:var(--ink);
+  }
+  .checkout-btn{
+    width:100%;background:var(--wax);color:var(--paper-light);
+    border:none;padding:16px;font-family:var(--mono);
+    font-size:13px;letter-spacing:0.05em;cursor:pointer;
+    transition:background 0.2s;
+  }
+  .checkout-btn:hover{background:var(--wax-dark);}
+  .checkout-note{
+    text-align:center;font-size:11.5px;color:var(--graphite);
+    opacity:0.55;margin-top:10px;font-family:var(--mono);
+  }
+
+  /* wax seal stamp animation element */
+  .wax-stamp{
+    position:fixed;
+    width:60px;height:60px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #9a4444, var(--wax) 60%, var(--wax-dark));
+    z-index:1000;
+    pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);
+    color:rgba(242,236,221,0.85);
+    font-size:11px;
+    letter-spacing:0.05em;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+    opacity:0;
+    transform:translate(-50%,-50%) scale(0.3);
+  }
+  .wax-stamp.stamping{
+    animation:stamp 0.7s cubic-bezier(.3,1.6,.4,1) forwards;
+  }
+  @keyframes stamp{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(2.2);}
+    35%{opacity:1;transform:translate(-50%,-50%) scale(0.85);}
+    50%{transform:translate(-50%,-50%) scale(1.05);}
+    100%{opacity:0;transform:translate(-50%,-50%) scale(1.1);}
+  }
+
+  /* toast */
+  .toast{
+    position:fixed;bottom:30px;left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--paper-light);
+    font-family:var(--mono);font-size:13px;letter-spacing:0.03em;
+    padding:14px 26px;border-radius:2px;
+    opacity:0;pointer-events:none;
+    transition:all 0.3s ease;
+    z-index:950;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:50px;}
+    nav.links{display:none;}
+    .craft-inner{grid-template-columns:1fr;gap:36px;}
+    .ledger thead{display:none;}
+    .ledger-row{display:block;padding:16px 0;}
+    .ledger-row td{display:block;padding:4px 0;}
+    .item-price{margin-top:10px;display:flex;justify-content:space-between;align-items:center;}
+    .footer-cols{gap:32px;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--wax);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-row">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 20L18 6M18 6L13 5M18 6L17 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="20" r="1.4" fill="currentColor"/></svg>
+      Inkwell &amp; Quire
+    </div>
+    <nav class="links">
+      <a href="#catalog">Catalog</a>
+      <a href="#craft">Our Craft</a>
+      <a href="#footer">Visit</a>
+    </nav>
+    <button class="cart-button" id="cartToggle" aria-label="Open cart">
+      ENVELOPE <span class="cart-count" id="cartCount">(0)</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Est. for the unhurried letter</span>
+    <h1>Correspondence,<br><em>composed</em> with care.</h1>
+    <p>Fountain pens, hand-laid paper, and wax seals for people who still believe a letter says more than a message ever could.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Browse the Ledger</button>
+      <a href="#craft" class="btn-ghost">How it's made →</a>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <svg class="write-svg" viewBox="0 0 380 380">
+      <path class="write-path" d="M40 180 Q 60 120, 100 140 Q 130 155, 110 190 Q 90 220, 130 215 Q 160 210, 155 170 Q 150 130, 190 135 Q 225 140, 215 180 Q 205 215, 240 205 Q 270 196, 260 160 Q 252 130, 290 140 Q 320 148, 310 185" />
+      <path class="write-flourish" d="M50 230 Q 150 260, 250 235 Q 290 225, 320 240" />
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="section-head">
+    <h2>The Ledger</h2>
+    <span class="eyebrow">12 entries</span>
+  </div>
+  <table class="ledger">
+    <thead>
+      <tr><th>No.</th><th>Item</th><th>Type</th><th>Price</th></tr>
+    </thead>
+    <tbody id="ledgerBody"></tbody>
+  </table>
+</section>
+
+<section class="craft" id="craft">
+  <div class="craft-inner">
+    <div class="craft-col">
+      <span class="craft-num">I.</span>
+      <h3>Hand-Laid Paper</h3>
+      <p>Each sheet is cotton-rag, deckle-edged, and pressed in small batches — no two reams take ink quite the same way.</p>
+    </div>
+    <div class="craft-col">
+      <span class="craft-num">II.</span>
+      <h3>Restored Nibs</h3>
+      <p>Our fountain pens are sourced and serviced by a third-generation nib-smith in Lahore before they ever reach the shelf.</p>
+    </div>
+    <div class="craft-col">
+      <span class="craft-num">III.</span>
+      <h3>Sealed, Not Stickered</h3>
+      <p>Every order leaves the shop closed with real wax — a small ceremony for whoever opens it on the other end.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>Inkwell &amp; Quire</h3>
+      <p>A small stationer for slow correspondence. Visit us, or write before you do.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <span class="eyebrow">Shop</span>
+        <a href="#catalog">Full Catalog</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#">Gift Sets</a>
+      </div>
+      <div class="footer-col">
+        <span class="eyebrow">Correspond</span>
+        <a href="#">hello@inkwellquire.com</a>
+        <a href="#">@inkwellquire</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© MMXXVI INKWELL &amp; QUIRE — EVERY LETTER A SMALL ARCHIVE</div>
+</footer>
+
+<div class="cart-overlay" id="overlay"></div>
+<div class="envelope-drawer" id="drawer">
+  <div class="drawer-flap">
+    <h3>Your Envelope</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close cart">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-footer">
+    <div class="drawer-total"><span>Total</span><span id="drawerTotal">PKR 0</span></div>
+    <button class="checkout-btn">Seal &amp; Checkout</button>
+    <div class="checkout-note">Sealed in wax. Shipped within 2 working days.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [
+  {id:1, name:"Marbled Cotton Notecards", desc:"Set of 8, hand-marbled edges, blank interior", tag:"Cards", price:1450, swatch:"#E8D9B8"},
+  {id:2, name:"The Sungazer Fountain Pen", desc:"Brass body, fine nib, ink converter included", tag:"Pen", price:6200, swatch:"#B8964F"},
+  {id:3, name:"Deckle-Edge Writing Paper", desc:"50 sheets, cotton rag, 120gsm", tag:"Paper", price:1800, swatch:"#F2ECDD"},
+  {id:4, name:"Burgundy Wax Seal Kit", desc:"Brass stamp, 3 wax sticks, spoon", tag:"Seal", price:2100, swatch:"#7A2E2E"},
+  {id:5, name:"Ledger-Bound Day Book", desc:"Sewn binding, gilt page edges, ruled", tag:"Journal", price:3200, swatch:"#1C2541"},
+  {id:6, name:"Iron Gall Ink — Bottle", desc:"50ml, archival, blue-black", tag:"Ink", price:980, swatch:"#23304F"},
+  {id:7, name:"Linen Envelope Set", desc:"Pack of 12, A6, untextured flap", tag:"Envelopes", price:1100, swatch:"#DCD3BA"},
+  {id:8, name:"Brass Letter Opener", desc:"Hand-forged, walnut handle", tag:"Tool", price:2600, swatch:"#9C8249"},
+  {id:9, name:"Calligraphy Starter Set", desc:"3 nibs, holder, practice sheets", tag:"Kit", price:2950, swatch:"#3A3A3A"},
+  {id:10, name:"Pressed Botanical Bookmarks", desc:"Set of 5, laminated, ribboned", tag:"Accessory", price:750, swatch:"#7C8A5E"},
+  {id:11, name:"The Correspondent's Folio", desc:"Leather portfolio, holds paper + pen", tag:"Case", price:5400, swatch:"#5E4631"},
+  {id:12, name:"Sealing Wax — Five Colours", desc:"Flexible sticks, wick-style", tag:"Seal", price:1350, swatch:"#A14B4B"},
+];
+
+let cart = {}; // id -> qty
+
+const fmt = n => "PKR " + n.toLocaleString();
+
+function renderLedger(){
+  const body = document.getElementById('ledgerBody');
+  body.innerHTML = PRODUCTS.map((p,i) => `
+    <tr class="ledger-row" data-id="${p.id}">
+      <td class="item-no">${String(i+1).padStart(2,'0')}</td>
+      <td>
+        <div class="item-name-cell">
+          <div class="item-swatch" style="background:${p.swatch}"></div>
+          <div>
+            <div class="item-name">${p.name}</div>
+            <div class="item-desc">${p.desc}</div>
+          </div>
+        </div>
+      </td>
+      <td><span class="item-tag">${p.tag}</span></td>
+      <td class="item-price">
+        ${fmt(p.price)}
+        <button class="add-btn" data-id="${p.id}">Add to Envelope</button>
+      </td>
+    </tr>
+  `).join('');
+
+  body.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      addToCart(parseInt(btn.dataset.id), btn);
+    });
+  });
+}
+
+function addToCart(id, btnEl){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartCount();
+  renderDrawer();
+  showStamp(btnEl);
+  showToast("Added to your envelope");
+}
+
+function updateCartCount(){
+  const total = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = `(${total})`;
+}
+
+function renderDrawer(){
+  const itemsEl = document.getElementById('drawerItems');
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+
+  if(ids.length === 0){
+    itemsEl.innerHTML = `<div class="drawer-empty">Your envelope is empty.<br>Tuck something in from the ledger.</div>`;
+    document.getElementById('drawerTotal').textContent = fmt(0);
+    return;
+  }
+
+  let total = 0;
+  itemsEl.innerHTML = ids.map(id => {
+    const p = PRODUCTS.find(x => x.id === parseInt(id));
+    const qty = cart[id];
+    const lineTotal = p.price * qty;
+    total += lineTotal;
+    return `
+      <div class="drawer-item">
+        <div>
+          <div class="drawer-item-name">${p.name}</div>
+          <div class="drawer-item-meta">${fmt(p.price)} each</div>
+          <span class="remove-link" data-id="${id}">Remove</span>
+        </div>
+        <div style="text-align:right;">
+          <div class="qty-controls">
+            <button class="qty-btn" data-id="${id}" data-action="minus">−</button>
+            <span>${qty}</span>
+            <button class="qty-btn" data-id="${id}" data-action="plus">+</button>
+          </div>
+          <div class="drawer-item-price">${fmt(lineTotal)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('drawerTotal').textContent = fmt(total);
+
+  itemsEl.querySelectorAll('.qty-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if(btn.dataset.action === 'plus') cart[id]++;
+      else cart[id] = Math.max(0, cart[id]-1);
+      updateCartCount();
+      renderDrawer();
+    });
+  });
+  itemsEl.querySelectorAll('.remove-link').forEach(link => {
+    link.addEventListener('click', () => {
+      delete cart[link.dataset.id];
+      updateCartCount();
+      renderDrawer();
+    });
+  });
+}
+
+function showStamp(originEl){
+  const rect = originEl.getBoundingClientRect();
+  const stamp = document.createElement('div');
+  stamp.className = 'wax-stamp stamping';
+  stamp.style.left = (rect.left + rect.width/2) + 'px';
+  stamp.style.top = (rect.top + rect.height/2) + 'px';
+  stamp.textContent = 'I&Q';
+  document.body.appendChild(stamp);
+  setTimeout(() => stamp.remove(), 750);
+
+  originEl.classList.add('stamped');
+  setTimeout(() => originEl.classList.remove('stamped'), 900);
+}
+
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function openDrawer(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+document.getElementById('cartToggle').addEventListener('click', openDrawer);
+document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+document.getElementById('overlay').addEventListener('click', closeDrawer);
+
+renderLedger();
+renderDrawer();
+</script>
+
+</body>
+</html>
